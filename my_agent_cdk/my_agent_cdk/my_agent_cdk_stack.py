@@ -27,6 +27,7 @@ class MyAgentCdkStack(Stack):
 
         stk = Stack.of(self)
         _account = stk.account
+        _partition = stk.partition
         _region = stk.region
         _stack_name = stk.stack_name
 
@@ -41,9 +42,9 @@ class MyAgentCdkStack(Stack):
             return iam.PolicyStatement(
                 actions=["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
                 resources=[
-                    f"arn:aws:bedrock:{_region}:{_account}:inference-profile/{profile_id}",
-                    f"arn:aws:bedrock:*::foundation-model/{model}",
-                    f"arn:aws:bedrock:::foundation-model/{model}",
+                    f"arn:{_partition}:bedrock:{_region}:{_account}:inference-profile/{profile_id}",
+                    f"arn:{_partition}:bedrock:*::foundation-model/{model}",
+                    f"arn:{_partition}:bedrock:::foundation-model/{model}",
                 ])
 
         Fn.weather_function.add_to_role_policy(bedrock_invoke(_model_id))

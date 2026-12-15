@@ -68,6 +68,7 @@ After deployment, you can invoke the Lambda functions using the AWS CLI or AWS C
 ```bash
 aws lambda invoke --function-name AgentSFunction \
       --region us-east-2 \
+      --cli-read-timeout 310 \
       --cli-binary-format raw-in-base64-out \
       --payload '{"prompt": "What is the weather in New York?"}' \
       output.json
@@ -75,11 +76,19 @@ aws lambda invoke --function-name AgentSFunction \
 
 ### Multi-Modal Processing Agent
 
+The function can only read the bucket this stack created. Upload your file there first:
+
 ```bash
+BUCKET=$(aws cloudformation describe-stack-resource --stack-name MyAgentCdkStack \
+      --logical-resource-id imageBucketBA6BA0F5 --region us-east-2 \
+      --query StackResourceDetail.PhysicalResourceId --output text)
+aws s3 cp image.jpg s3://$BUCKET/path/to/image.jpg
+
 aws lambda invoke --function-name StrandsAgentMultimodalLambda \
       --region us-east-2 \
+      --cli-read-timeout 310 \
       --cli-binary-format raw-in-base64-out \
-      --payload '{"prompt": "Analyze this image", "s3object": "s3://your-bucket/path/to/image.jpg"}' \
+      --payload '{"prompt": "Analyze this image", "s3object": "s3://'"$BUCKET"'/path/to/image.jpg"}' \
       output.json
 ```
 
