@@ -22,7 +22,7 @@ class Layers(Construct):
         self.strands_layer = aws_lambda.LayerVersion(
             self, "DependenciesStrandsLayer",
             code=aws_lambda.Code.from_asset(zip_dependencies),
-            compatible_runtimes=[aws_lambda.Runtime.PYTHON_3_12],
+            compatible_runtimes=[aws_lambda.Runtime.PYTHON_3_13],
             description="Dependencies needed for Strands agent Lambda"
         )
 

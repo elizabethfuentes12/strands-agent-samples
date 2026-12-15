@@ -12,7 +12,7 @@ from aws_cdk import (
 from constructs import Construct
 
 
-LAMBDA_TIMEOUT= 30
+LAMBDA_TIMEOUT= 300
 
 BASE_LAMBDA_CONFIG = dict (
     timeout=Duration.seconds(LAMBDA_TIMEOUT),       
@@ -20,7 +20,7 @@ BASE_LAMBDA_CONFIG = dict (
     tracing= aws_lambda.Tracing.ACTIVE,
     architecture=aws_lambda.Architecture.ARM_64)
 
-COMMON_LAMBDA_CONF = dict (runtime=aws_lambda.Runtime.PYTHON_3_12, **BASE_LAMBDA_CONFIG)
+COMMON_LAMBDA_CONF = dict (runtime=aws_lambda.Runtime.PYTHON_3_13, **BASE_LAMBDA_CONFIG)
 
 from layers import Layers
 

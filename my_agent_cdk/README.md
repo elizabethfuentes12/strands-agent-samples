@@ -10,7 +10,7 @@ This is a Python-based CDK (Cloud Development Kit) project that demonstrates how
 ## Prerequisites
 
 - [AWS CLI](https://aws.amazon.com/cli/) installed and configured
-- Python 3.10 or later (tested with 3.11); the Lambda functions run on Python 3.12 (arm64)
+- Python 3.12 or later (tested with 3.13); the Lambda functions run on Python 3.13 (arm64)
 - [jq](https://stedolan.github.io/jq/) (optional) for formatting JSON output
 - AWS account with Bedrock access to Claude Haiku 5.5 (`global.anthropic.claude-haiku-5-5`) and Amazon Nova 2 Lite (`us.amazon.nova-2-lite-v1:0`). The model is set in `my_agent_cdk/my_agent_cdk_stack.py` (`_model_id`) and passed to both functions as the `MODEL_ID` environment variable.
 
@@ -38,7 +38,7 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 # Install Python dependencies for lambda with correct architecture
-pip install -r layers/lambda_requirements.txt --python-version 3.12 --platform manylinux2014_aarch64 --target layers/strands/_dependencies --only-binary=:all:
+pip install -r layers/lambda_requirements.txt --python-version 3.13 --platform manylinux2014_aarch64 --target layers/strands/_dependencies --only-binary=:all:
 ```
 
 2. Package the lambda layers:
