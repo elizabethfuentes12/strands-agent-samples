@@ -24,14 +24,14 @@ notebook/                          # learning notebooks (run from this folder)
 my_agent_cdk/                      # CDK (Python) stack: 2 Lambdas (weather agent, multimodal agent) + S3 sample bucket
   lambdas/code/lambda-s-agent/     # weather agent (vended http_request)
   lambdas/code/lambda-s-multimodal/# read (vended) + video_reader; MODEL_ID and REGION_NAME env vars
-  layers/                          # Lambda layer build (pip --platform manylinux2014_aarch64, py3.12)
+  layers/                          # Lambda layer build (pip --platform manylinux2014_aarch64, py3.13)
 ```
 
 ## Versions this repo targets (verified Nov 2026)
 
 - `strands-agents==1.65.0`, `strands-agents-tools` is **not** needed anymore (0.9.0 removed most tools).
 - `mcp==2.3.0` (MCP Python SDK **2.x**: `FastMCP` → `MCPServer`, `streamablehttp_client` removed; use `MCPClient(url=...)`).
-- `boto3==1.44.3`, `aws-cdk-lib==2.277.0`, Python 3.10+ (tested 3.11), Lambda runtime python3.12 arm64.
+- `boto3==1.44.3`, `aws-cdk-lib==2.277.0`, Python 3.10+ (tested 3.11), Lambda runtime python3.13 arm64 (300 s timeout).
 - Models (all ACTIVE on Bedrock; always check https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html):
   - Agent reasoning: `global.anthropic.claude-haiku-5-5` (Claude API id `claude-haiku-5-5`). Claude 4.7+ models **reject `temperature`/`top_p`/`top_k`**.
   - Video understanding: `us.amazon.nova-2-lite-v1:0` (inference profile required).
@@ -50,7 +50,7 @@ python mcp_calulator.py
 python run_a2a_system.py   # then: curl -X POST localhost:8000/inquire -H 'Content-Type: application/json' -d '{"question":"..."}'
 # CDK
 cd my_agent_cdk && pip install -r requirements.txt -r requirements-dev.txt
-pip install -r layers/lambda_requirements.txt --python-version 3.12 --platform manylinux2014_aarch64 --target layers/strands/_dependencies --only-binary=:all:
+pip install -r layers/lambda_requirements.txt --python-version 3.13 --platform manylinux2014_aarch64 --target layers/strands/_dependencies --only-binary=:all:
 python layers/package_for_lambda.py && npx aws-cdk@2 synth && pytest tests
 ```
 
@@ -67,5 +67,7 @@ Environment variables used by the samples: `AWS_REGION` (default us-east-1), `BE
 - No Docker is required anywhere (layer is built with pip `--platform`).
 
 ## State / recent changes
+
+- 2026-12 (PR #3): multimodal Lambda imports again (removed unused `requests`/WhatsApp helpers from `file_utils.py`); runtime python3.13, timeout 300 s; Bedrock IAM scoped to inference-profile + foundation-model ARNs (no `*`, no `InvokeAgent`); bucket blocks public access, enforces TLS, auto-deletes objects. Tests in `my_agent_cdk/tests/unit` check this. Not deployed in review (account not CDK-bootstrapped).
 
 - 2026-11: migrated to strands-agents 1.65 / strands-agents-tools 0.9 / mcp 2.x; replaced EOL models (Claude 3.x, Sonnet 4, Nova Pro video default, Nova Canvas/Reel) with ACTIVE ones; added `content_tools.py`; A2A sample moved to Bedrock + `make_a2a_client`; CDK bumped to aws-cdk-lib 2.277.0 and pytest 8+. All notebooks except 04 (Anthropic API) and 06 (LangFuse/RAGAS, needs third-party keys) were executed end to end against Bedrock.

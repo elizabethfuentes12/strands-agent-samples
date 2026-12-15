@@ -232,7 +232,7 @@ pip install -r requirements.txt
 
 # Package Lambda layers
 pip install -r layers/lambda_requirements.txt \
-  --python-version 3.12 \
+  --python-version 3.13 \
   --platform manylinux2014_aarch64 \
   --target layers/strands/_dependencies \
   --only-binary=:all:

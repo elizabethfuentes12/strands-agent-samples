@@ -10,7 +10,7 @@ This is a Python-based CDK (Cloud Development Kit) project that demonstrates how
 ## Prerequisites
 
 - [AWS CLI](https://aws.amazon.com/cli/) installed and configured
-- Python 3.10 or later (tested with 3.11); the Lambda functions run on Python 3.12 (arm64)
+- Python 3.12 or later (tested with 3.13); the Lambda functions run on Python 3.13 (arm64)
 - [jq](https://stedolan.github.io/jq/) (optional) for formatting JSON output
 - AWS account with Bedrock access to Claude Haiku 5.5 (`global.anthropic.claude-haiku-5-5`) and Amazon Nova 2 Lite (`us.amazon.nova-2-lite-v1:0`). The model is set in `my_agent_cdk/my_agent_cdk_stack.py` (`_model_id`) and passed to both functions as the `MODEL_ID` environment variable.
 
@@ -38,7 +38,7 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 # Install Python dependencies for lambda with correct architecture
-pip install -r layers/lambda_requirements.txt --python-version 3.12 --platform manylinux2014_aarch64 --target layers/strands/_dependencies --only-binary=:all:
+pip install -r layers/lambda_requirements.txt --python-version 3.13 --platform manylinux2014_aarch64 --target layers/strands/_dependencies --only-binary=:all:
 ```
 
 2. Package the lambda layers:
@@ -68,6 +68,7 @@ After deployment, you can invoke the Lambda functions using the AWS CLI or AWS C
 ```bash
 aws lambda invoke --function-name AgentSFunction \
       --region us-east-2 \
+      --cli-read-timeout 310 \
       --cli-binary-format raw-in-base64-out \
       --payload '{"prompt": "What is the weather in New York?"}' \
       output.json
@@ -75,11 +76,19 @@ aws lambda invoke --function-name AgentSFunction \
 
 ### Multi-Modal Processing Agent
 
+The function can only read the bucket this stack created. Upload your file there first:
+
 ```bash
+BUCKET=$(aws cloudformation describe-stack-resource --stack-name MyAgentCdkStack \
+      --logical-resource-id imageBucketBA6BA0F5 --region us-east-2 \
+      --query StackResourceDetail.PhysicalResourceId --output text)
+aws s3 cp image.jpg s3://$BUCKET/path/to/image.jpg
+
 aws lambda invoke --function-name StrandsAgentMultimodalLambda \
       --region us-east-2 \
+      --cli-read-timeout 310 \
       --cli-binary-format raw-in-base64-out \
-      --payload '{"prompt": "Analyze this image", "s3object": "s3://your-bucket/path/to/image.jpg"}' \
+      --payload '{"prompt": "Analyze this image", "s3object": "s3://'"$BUCKET"'/path/to/image.jpg"}' \
       output.json
 ```
 

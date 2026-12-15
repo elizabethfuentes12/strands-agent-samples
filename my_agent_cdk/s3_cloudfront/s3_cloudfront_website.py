@@ -8,7 +8,12 @@ class S3Deploy(Construct):
     def __init__(self, scope: Construct, id: str, files_location, dest_prefix,**kwargs) -> None:
         super().__init__(scope, id, **kwargs)
         
-        self.bucket = s3.Bucket(self, "Bucket",access_control=s3.BucketAccessControl.PRIVATE, removal_policy=RemovalPolicy.DESTROY)
+        self.bucket = s3.Bucket(self, "Bucket",
+            access_control=s3.BucketAccessControl.PRIVATE,
+            block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
+            enforce_ssl=True,
+            auto_delete_objects=True,
+            removal_policy=RemovalPolicy.DESTROY)
     
         
         self.s3deploy = s3deploy.BucketDeployment(self, "Deployment",
