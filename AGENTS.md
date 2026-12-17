@@ -27,15 +27,15 @@ my_agent_cdk/                      # CDK (Python) stack: 2 Lambdas (weather agen
   layers/                          # Lambda layer build (pip --platform manylinux2014_aarch64, py3.13)
 ```
 
-## Versions this repo targets (verified Nov 2026)
+## Versions this repo targets (verified Dec 2026)
 
-- `strands-agents==1.65.0`, `strands-agents-tools` is **not** needed anymore (0.9.0 removed most tools).
+- `strands-agents==1.69.0`, `strands-agents-tools` is **not** needed anymore (0.9.0 removed most tools).
 - `mcp==2.3.0` (MCP Python SDK **2.x**: `FastMCP` → `MCPServer`, `streamablehttp_client` removed; use `MCPClient(url=...)`).
-- `boto3==1.44.3`, `aws-cdk-lib==2.277.0`, Python 3.10+ (tested 3.11), Lambda runtime python3.13 arm64 (300 s timeout).
-- Models (all ACTIVE on Bedrock; always check https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html):
+- `boto3==1.45.0`, `aws-cdk-lib==2.279.0`, Python 3.12+ (tested 3.13), Lambda runtime python3.13 arm64 (300 s timeout).
+- Models (ACTIVE on Bedrock unless noted; always check https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html):
   - Agent reasoning: `global.anthropic.claude-haiku-5-5` (Claude API id `claude-haiku-5-5`). Claude 4.7+ models **reject `temperature`/`top_p`/`top_k`**.
   - Video understanding: `us.amazon.nova-2-lite-v1:0` (inference profile required).
-  - Image generation: `stability.stable-image-core-v1:1` (us-west-2). Video generation: `luma.ray-v2:0` (us-west-2, async, S3 bucket in the same region).
+  - Image generation: `stability.stable-image-core-v1:1` (us-west-2; Legacy since 2026-11-09, EOL 2027-05-09, no GA Bedrock successor yet). Video generation: `luma.ray-v2:0` (us-west-2, async, S3 bucket in the same region).
   - Embeddings: `amazon.nova-2-multimodal-embeddings-v1:0` (S3 Vectors), `amazon.titan-embed-text-v1` (notebook 06).
 
 ## Commands
@@ -65,9 +65,11 @@ Environment variables used by the samples: `AWS_REGION` (default us-east-1), `BE
 - Keep file names stable (public article links point to `03-multimodal-with-faiss.ipynb`).
 - Generated artifacts are gitignored: `mcp_custom_tools_server*.py`, `output/`, `.strands/`, `restaurant-vectordb/`, `layers/strands/_dependencies`, `dependencies.zip`, `cdk.out/`.
 - No Docker is required anywhere (layer is built with pip `--platform`).
+- `video_reader.py` exists twice on purpose (`notebook/multimodal_understanding/` and `my_agent_cdk/lambdas/code/lambda-s-multimodal/`) so each sample stays self-contained; the copies differ, so fix bugs in both.
 
 ## State / recent changes
 
+- 2026-12: pins bumped to strands-agents 1.69.0, boto3 1.45.0, aws-cdk-lib 2.279.0; docs say Python 3.12+ (tested 3.13); links point to `strands-agents/harness-sdk` and the new tools migration guide; Stability EOL noted.
 - 2026-12 (PR #3): multimodal Lambda imports again (removed unused `requests`/WhatsApp helpers from `file_utils.py`); runtime python3.13, timeout 300 s; Bedrock IAM scoped to inference-profile + foundation-model ARNs (no `*`, no `InvokeAgent`); bucket blocks public access, enforces TLS, auto-deletes objects. Tests in `my_agent_cdk/tests/unit` check this. Not deployed in review (account not CDK-bootstrapped).
 
 - 2026-11: migrated to strands-agents 1.65 / strands-agents-tools 0.9 / mcp 2.x; replaced EOL models (Claude 3.x, Sonnet 4, Nova Pro video default, Nova Canvas/Reel) with ACTIVE ones; added `content_tools.py`; A2A sample moved to Bedrock + `make_a2a_client`; CDK bumped to aws-cdk-lib 2.277.0 and pytest 8+. All notebooks except 04 (Anthropic API) and 06 (LangFuse/RAGAS, needs third-party keys) were executed end to end against Bedrock.

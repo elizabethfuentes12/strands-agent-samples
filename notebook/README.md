@@ -1,7 +1,7 @@
 # Strands Agents Learning Repository
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/Python-3.12+-blue.svg" alt="Python 3.12+">
   <img src="https://img.shields.io/badge/AWS-Bedrock-orange.svg" alt="AWS Bedrock">
   <img src="https://img.shields.io/badge/Strands-Agents-purple.svg" alt="Strands Agents">
 </p>
@@ -27,7 +27,7 @@ Build intelligent agents using **built-in tools**—no custom code required:
 ### Prerequisites
 
 - AWS account with [Amazon Bedrock](https://aws.amazon.com/bedrock/) access
-- Python 3.10 or later (tested with 3.11)
+- Python 3.12 or later (tested with 3.13)
 - AWS CLI configured (`aws configure`)
 
 ### Installation
@@ -138,7 +138,7 @@ notebook/
 |-------|---------|
 | [Claude Haiku 5.5](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html) (`global.anthropic.claude-haiku-5-5`) | Text, images, documents |
 | [Amazon Nova 2 Lite](https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html) (`us.amazon.nova-2-lite-v1:0`) | Video analysis |
-| [Stability AI Stable Image Core](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-diffusion-stable-image-core-text-image-request-response.html) | Image generation |
+| [Stability AI Stable Image Core](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-diffusion-stable-image-core-text-image-request-response.html) | Image generation (Legacy, [end of life 2027-05-09](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html)) |
 | [Luma AI Ray 2](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-luma.html) | Video generation |
 | [Titan Embeddings](https://aws.amazon.com/bedrock/titan/) | Vector generation |
 
@@ -155,7 +155,7 @@ notebook/
 
 | Framework | Purpose |
 |-----------|---------|
-| [Strands Agents SDK](https://github.com/strands-agents/sdk-python) | Agent framework |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) | Agent framework |
 | [MCP Python SDK 2.x](https://py.sdk.modelcontextprotocol.io/v2/) | MCP servers and clients |
 | [LangFuse](https://langfuse.com/) | Observability |
 | [RAGAS](https://docs.ragas.io/) | Evaluation |
@@ -185,8 +185,8 @@ notebook/
 
 ### Strands Agents
 - [Official Documentation](https://strandsagents.com/)
-- [SDK Repository](https://github.com/strands-agents/sdk-python)
-- [Tools Package](https://github.com/strands-agents/tools)
+- [SDK Repository](https://github.com/strands-agents/harness-sdk)
+- [Community tools migration guide](https://strandsagents.com/docs/user-guide/migrate/strands-agents-tools/)
 
 ### AWS Services
 - [Amazon Bedrock User Guide](https://docs.aws.amazon.com/bedrock/)
@@ -231,7 +231,7 @@ notebook/
 | Bedrock access denied | Enable models in [Bedrock console](https://console.aws.amazon.com/bedrock/) |
 | Import errors | Verify `pip install -r requirements.txt` completed |
 | Memory not persisting | Check the `.strands/memory/` folder is writable (FileMemoryStore) or the S3 Vectors bucket/index names |
-| `ImportError ... was removed in v0.9.0` | Import from `strands.vended_tools` instead of `strands_tools` ([migration guide](https://strandsagents.com/latest/documentation/docs/user-guide/concepts/tools/community-tools-package/)) |
+| `ImportError ... was removed in v0.9.0` | Import from `strands.vended_tools` instead of `strands_tools` ([migration guide](https://strandsagents.com/docs/user-guide/migrate/strands-agents-tools/)) |
 | `No module named 'mcp.server.fastmcp'` | MCP SDK 2.x renamed `FastMCP` to `MCPServer` (`from mcp.server.mcpserver import MCPServer`) |
 
 **Need help?** Check [Strands documentation](https://strandsagents.com/) or open an issue.

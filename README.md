@@ -1,7 +1,7 @@
 # Strands Agent Samples
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/Python-3.12+-blue.svg" alt="Python 3.12+">
   <img src="https://img.shields.io/badge/AWS-Bedrock-orange.svg" alt="AWS Bedrock">
   <img src="https://img.shields.io/badge/License-MIT--0-green.svg" alt="License MIT-0">
 </p>
@@ -44,7 +44,7 @@ response = agent("Read /path/to/diagram.jpg and explain the architecture")
 ✅ **AWS-native** - Seamless Bedrock integration  
 ✅ **Production-ready** - Memory, observability included
 
-> **Updated for `strands-agents` 1.65 / `strands-agents-tools` 0.9 / `mcp` 2.x.** The community tools package removed `image_reader`, `file_read`, `file_write`, `http_request`, `use_llm`, `use_aws`, `calculator`, `mem0_memory`, `generate_image` and `nova_reels` in 0.9.0; see the [migration guide](https://strandsagents.com/latest/documentation/docs/user-guide/concepts/tools/community-tools-package/). Model IDs were updated to models that are **ACTIVE** on Amazon Bedrock (Claude 3.x / Sonnet 4 reached end of life, Nova Reel/Canvas were removed): check the [model lifecycle page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html).
+> **Updated for `strands-agents` 1.69 / `strands-agents-tools` 0.9 / `mcp` 2.x.** The community tools package removed `image_reader`, `file_read`, `file_write`, `http_request`, `use_llm`, `use_aws`, `calculator`, `mem0_memory`, `generate_image` and `nova_reels` in 0.9.0; see the [migration guide](https://strandsagents.com/docs/user-guide/migrate/strands-agents-tools/). Model IDs were updated to models that are **ACTIVE** on Amazon Bedrock (Claude 3.x / Sonnet 4 reached end of life, Nova Reel/Canvas were removed): check the [model lifecycle page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html). Stability AI Stable Image Core (image generation) is Legacy, [end of life 2027-05-09](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html); it will be swapped once a GA successor is available on Bedrock.
 
 ---
 
@@ -53,7 +53,7 @@ response = agent("Read /path/to/diagram.jpg and explain the architecture")
 ### Prerequisites
 
 - AWS account with [Amazon Bedrock](https://aws.amazon.com/bedrock/) access
-- Python 3.10 or later (tested with 3.11)
+- Python 3.12 or later (tested with 3.13)
 - AWS CLI configured
 
 ### Installation
@@ -175,7 +175,7 @@ Enterprise-ready implementations:
 |-------|---------|----------|
 | [Claude Haiku 5.5](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html) (`global.anthropic.claude-haiku-5-5`) | Text, images, documents | Agent reasoning, multimodal understanding |
 | [Amazon Nova 2 Lite](https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html) (`us.amazon.nova-2-lite-v1:0`) | Video analysis | Video content processing |
-| [Stability AI Stable Image Core](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-diffusion-stable-image-core-text-image-request-response.html) | Image generation | Create visual content |
+| [Stability AI Stable Image Core](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-diffusion-stable-image-core-text-image-request-response.html) | Image generation (Legacy, [end of life 2027-05-09](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html)) | Create visual content |
 | [Luma AI Ray 2](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-luma.html) | Video generation | Generate video content (async) |
 | [Amazon Nova Multimodal Embeddings](https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html) | Vector generation | Semantic search (S3 Vectors) |
 
@@ -192,7 +192,7 @@ Enterprise-ready implementations:
 
 | Framework | Purpose |
 |-----------|---------|
-| [Strands Agents SDK](https://github.com/strands-agents/sdk-python) | Agent framework |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) | Agent framework |
 | [Model Context Protocol Python SDK](https://py.sdk.modelcontextprotocol.io/v2/) | MCP servers and clients (v2) |
 | [LangFuse](https://langfuse.com/) | Observability |
 | [RAGAS](https://docs.ragas.io/) | Evaluation |
@@ -256,9 +256,10 @@ cdk deploy
 
 ### Strands Agents
 - [Official Documentation](https://strandsagents.com/)
-- [SDK Repository](https://github.com/strands-agents/sdk-python)
-- [Tools Package](https://github.com/strands-agents/tools) and [community tools migration guide](https://strandsagents.com/latest/documentation/docs/user-guide/concepts/tools/community-tools-package/)
+- [SDK Repository](https://github.com/strands-agents/harness-sdk)
+- [Community tools migration guide](https://strandsagents.com/docs/user-guide/migrate/strands-agents-tools/)
 - [Amazon Bedrock model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html)
+- [Strands Agents hands-on workshop](https://github.com/elizabethfuentes12/aws-demo-strands-agents-hands-on-workshop) (the same concepts as a guided workshop)
 
 ### AWS Services
 - [Amazon Bedrock User Guide](https://docs.aws.amazon.com/bedrock/)

@@ -1,6 +1,6 @@
-# Core (tested with Python 3.11)
-boto3==1.44.3
-strands-agents[anthropic,a2a,web-fetch]==1.65.0
+# Core (Python 3.12+, tested with 3.13)
+boto3==1.45.0
+strands-agents[anthropic,a2a,web-fetch]==1.69.0
 mcp[cli]==2.3.0
 
 # A2A sample (notebook 05 / strands-a2a-inter-agent)

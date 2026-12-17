@@ -1,7 +1,7 @@
 # Multimodal AI with Strands Agents
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/Python-3.12+-blue.svg" alt="Python 3.12+">
   <img src="https://img.shields.io/badge/AWS-Bedrock-orange.svg" alt="AWS Bedrock">
   <img src="https://img.shields.io/badge/Code-10--35_lines-green.svg" alt="10-35 lines">
 </p>
@@ -19,7 +19,7 @@ Build production-ready multimodal AI systems in **minutes, not hours**. Process 
 
 ## 🚀 Quick Start
 
-**Prerequisites:** AWS account with [Amazon Bedrock](https://aws.amazon.com/bedrock/) access, Python 3.10+ (tested with 3.11)
+**Prerequisites:** AWS account with [Amazon Bedrock](https://aws.amazon.com/bedrock/) access, Python 3.12+ (tested with 3.13)
 
 ```bash
 # Install dependencies
@@ -65,7 +65,7 @@ Six progressive tutorials from basic multimodal processing to production-ready A
 | **02** | [Video Analysis & MCP](02-multimodal-with-mcp.ipynb) | `video_reader`, MCP | ~20 lines | Video processing + external tools | Amazon Nova 2 Lite, MCP integration |
 | **03** | [Local Long-Term Memory](03-multimodal-with-faiss.ipynb) | `MemoryManager`, `FileMemoryStore` | ~25 lines | Cross-session memory | Automatic extraction, `add_memory` / `search_memory` tools |
 | **04** | [Production Memory with S3](04-multimodal-with-s3-vectors.ipynb) | `s3_vector_memory` | ~25 lines | AWS-native vector storage | S3 Vectors, user isolation |
-| **05** | [AI Content Generation](05-travel-content-generator.ipynb) | `generate_image`, `generate_video`, `download_from_s3`, `write` | ~30 lines | Generate images & videos | Stability AI Stable Image Core, Luma AI Ray 2 (async) |
+| **05** | [AI Content Generation](05-travel-content-generator.ipynb) | `generate_image`, `generate_video`, `download_from_s3`, `write` | ~30 lines | Generate images & videos | Stability AI Stable Image Core (Legacy, [end of life 2027-05-09](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html)), Luma AI Ray 2 (async) |
 | **06** | [Intelligent Travel Assistant](06-travel-assistant-demo.ipynb) | All tools combined | ~35 lines | Complete AI assistant | End-to-end multimodal system |
 
 ---
@@ -139,8 +139,8 @@ Six progressive tutorials from basic multimodal processing to production-ready A
 
 **Strands Agents**
 - [Official Documentation](https://strandsagents.com/)
-- [SDK Repository](https://github.com/strands-agents/sdk-python)
-- [Tools Package](https://github.com/strands-agents/tools)
+- [SDK Repository](https://github.com/strands-agents/harness-sdk)
+- [Community tools migration guide](https://strandsagents.com/docs/user-guide/migrate/strands-agents-tools/)
 
 **AWS Services**
 - [Amazon Bedrock User Guide](https://docs.aws.amazon.com/bedrock/)
