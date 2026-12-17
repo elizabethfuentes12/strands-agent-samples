@@ -69,6 +69,7 @@ Environment variables used by the samples: `AWS_REGION` (default us-east-1), `BE
 
 ## State / recent changes
 
+- Branch scope: `factory/part4-strands-agent-samples` holds sas-PR2 (`c9f72e6`, pins and docs) and sas-PR3 (`ec5897a`, notebook and script fixes) on top of `main`. sas-PR4 (`notebook/07-strands-harness.ipynb`, strands-harness 0.7.0) is not on this branch.
 - 2026-12: notebook 01 no longer sends `temperature`; notebook 06 uses Titan Text Embeddings V2; `video_reader.py` only uploads to a bucket owned by the caller's account (`ExpectedBucketOwner`); multimodal 04/06 end with a clean-up cell that deletes nothing unless `DELETE_RESOURCES = True`; `run_a2a_system.py` exits if ports 8000-8002 are busy instead of killing those processes.
 - 2026-12: pins bumped to strands-agents 1.69.0, boto3 1.45.0, aws-cdk-lib 2.279.0; docs say Python 3.12+ (tested 3.13); links point to `strands-agents/harness-sdk` and the new tools migration guide; Stability EOL noted.
 - 2026-12 (PR #3): multimodal Lambda imports again (removed unused `requests`/WhatsApp helpers from `file_utils.py`); runtime python3.13, timeout 300 s; Bedrock IAM scoped to inference-profile + foundation-model ARNs (no `*`, no `InvokeAgent`); bucket blocks public access, enforces TLS, auto-deletes objects. Tests in `my_agent_cdk/tests/unit` check this. Not deployed in review (account not CDK-bootstrapped).
