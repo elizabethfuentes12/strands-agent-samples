@@ -169,26 +169,27 @@ def _upload_to_s3(local_path: str, bucket: str, session: boto3.Session) -> Optio
     """Upload video to S3 and return URI."""
     try:
         s3_client = session.client('s3')
+        account = session.client('sts').get_caller_identity()['Account']
         
-        # Create bucket if needed
+        # Only use a bucket owned by this account; create it if it does not exist
         try:
-            s3_client.head_bucket(Bucket=bucket)
-        except ClientError:
-            try:
-                if session.region_name == 'us-east-1':
-                    s3_client.create_bucket(Bucket=bucket)
-                else:
-                    s3_client.create_bucket(
-                        Bucket=bucket,
-                        CreateBucketConfiguration={'LocationConstraint': session.region_name}
-                    )
-            except ClientError:
-                pass  # Bucket might already exist
+            s3_client.head_bucket(Bucket=bucket, ExpectedBucketOwner=account)
+        except ClientError as e:
+            if e.response['Error']['Code'] not in ('404', 'NoSuchBucket'):
+                print(f"Upload error: bucket '{bucket}' is not accessible in this account ({e.response['Error']['Code']})")
+                return None
+            if session.region_name == 'us-east-1':
+                s3_client.create_bucket(Bucket=bucket)
+            else:
+                s3_client.create_bucket(
+                    Bucket=bucket,
+                    CreateBucketConfiguration={'LocationConstraint': session.region_name}
+                )
         
         # Upload file
         filename = os.path.basename(local_path)
         s3_key = f"videos/{filename}"
-        s3_client.upload_file(local_path, bucket, s3_key)
+        s3_client.upload_file(local_path, bucket, s3_key, ExtraArgs={'ExpectedBucketOwner': account})
         
         return f"s3://{bucket}/{s3_key}"
         

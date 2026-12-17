@@ -7,6 +7,7 @@ import os
 import sys
 import time
 import signal
+import socket
 import subprocess
 import threading
 from pathlib import Path
@@ -15,23 +16,16 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).parent
 A2A_DIR = SCRIPT_DIR / "strands-a2a-inter-agent"
 
-def cleanup_ports():
-    """Clean up any processes using the required ports"""
-    ports = [8000, 8001, 8002]
-    for port in ports:
-        try:
-            result = subprocess.run(['lsof', '-ti', f':{port}'], 
-                                  capture_output=True, text=True)
-            if result.stdout.strip():
-                pids = result.stdout.strip().split('\n')
-                for pid in pids:
-                    try:
-                        subprocess.run(['kill', '-9', pid], check=False)
-                        print(f"🧹 Killed process {pid} using port {port}")
-                    except:
-                        pass
-        except:
-            pass
+def check_ports():
+    """Exit if a required port is busy; never kill processes this script did not start"""
+    busy = []
+    for port in (8000, 8001, 8002):
+        with socket.socket() as sock:
+            if sock.connect_ex(('127.0.0.1', port)) == 0:
+                busy.append(str(port))
+    if busy:
+        print(f"❌ Ports already in use: {', '.join(busy)}. Find the process with `lsof -i :<port>`, stop it, and run again.")
+        sys.exit(1)
 
 def stream_output(process, name):
     """Stream process output in real-time"""
@@ -47,10 +41,8 @@ def main():
     # so AWS credentials must be available in the environment or the AWS CLI config.
     print(f"☁  Bedrock region: {os.getenv('AWS_REGION', 'us-east-1')} | model: {os.getenv('BEDROCK_MODEL_ID', 'global.anthropic.claude-haiku-5-5')}")
     
-    # Clean up ports
-    print("🧹 Cleaning up ports...")
-    cleanup_ports()
-    time.sleep(1)
+    print("🔍 Checking ports 8000-8002...")
+    check_ports()
     
     processes = []
     
