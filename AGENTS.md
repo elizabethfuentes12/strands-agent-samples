@@ -7,7 +7,7 @@ Sample notebooks and a CDK app for the Strands Agents SDK on Amazon Bedrock. Pyt
 ```bash
 # Notebooks (run from notebook/)
 cd notebook && python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python mcp_calulator.py        # MCP server + Strands client demo
+python mcp_calulator.py        # starts the MCP server, then an interactive prompt (needs Bedrock access)
 python run_a2a_system.py       # starts the A2A agents on ports 8002, 8001, 8000
 curl -X POST localhost:8000/inquire -H 'Content-Type: application/json' -d '{"question":"..."}'
 
@@ -16,8 +16,11 @@ pip install -r requirements.txt -r requirements-dev.txt
 pip install -r layers/lambda_requirements.txt --python-version 3.13 --platform manylinux2014_aarch64 --target layers/strands/_dependencies --only-binary=:all:
 python layers/package_for_lambda.py
 pytest tests                   # must pass
-npx aws-cdk@2 synth
+npx aws-cdk@2 synth           # build check
+npx aws-cdk@2 deploy          # ask first; the stack must be bootstrapped
 ```
+
+There is no lint command or CI in this repo.
 
 Env vars: `AWS_REGION` (default us-east-1), `BEDROCK_MODEL_ID` (A2A, `mcp_calulator.py`), `VIDEO_READER_S3_BUCKET` (`video_reader.py`), `VECTOR_BUCKET_NAME` / `VECTOR_INDEX_NAME` / `EMBEDDING_MODEL` (`s3_memory.py`), `CONTENT_TOOLS_REGION` / `IMAGE_MODEL_ID` / `VIDEO_MODEL_ID` (`content_tools.py`), `ANTHROPIC_API_KEY` (Anthropic provider cells).
 
